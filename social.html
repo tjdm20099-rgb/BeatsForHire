@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Feed — BeatForge</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header"><div class="brand"><div class="logo">BeatForge</div><nav class="nav"><a href="index.html">Home</a><a href="account.html">Account</a></nav></div></header>
+
+  <main class="feed-main">
+    <h1>Feed</h1>
+    <div id="new-post">
+      <h3>Create post</h3>
+      <form id="post-form">
+        <label>Title<br><input name="title" required></label>
+        <label>Message<br><textarea name="body" required></textarea></label>
+        <button type="submit">Post</button>
+      </form>
+    </div>
+
+    <section id="feed">
+      <!-- posts injected here -->
+    </section>
+  </main>
+
+  <footer class="site-footer">© BeatForge</footer>
+  <script src="js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Account — BeatForge</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header"><div class="brand"><div class="logo">BeatForge</div><nav class="nav"><a href="index.html">Home</a></nav></div></header>
+
+  <main class="account-main">
+    <h1>Account</h1>
+    <div class="account-columns">
+      <section>
+        <h2>Sign up</h2>
+        <form id="signup-form">
+          <label>Display name<br><input name="display" required></label>
+          <label>Email<br><input name="email" type="email" required></label>
+          <label>Password<br><input name="password" type="password" required></label>
+          <label>Role<br><select name="role"><option value="buyer">Buyer</option><option value="maker">Beatmaker</option></select></label>
+          <button type="submit">Create account</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>Log in</h2>
+        <form id="login-form">
+          <label>Email<br><input name="email" type="email" required></label>
+          <label>Password<br><input name="password" type="password" required></label>
+          <button type="submit">Sign in</button>
+        </form>
+        <div id="account-status"></div>
+      </section>
+    </div>
+
+    <section class="hint">
+      <h3>Demo notes</h3>
+      <p>This is a static demo. Accounts, messages and posts are stored locally in your browser (localStorage). For production you need a backend with authentication, database, and secure file storage.</p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">© BeatForge</footer>
+  <script src="js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin — BeatForge</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>body{background:#07070a;color:#e6eef6}.admin-wrap{max-width:1100px;margin:28px auto;padding:18px;background:rgba(255,255,255,0.02);border-radius:8px} table{width:100%;border-collapse:collapse} th,td{padding:8px;border-bottom:1px solid rgba(255,255,255,0.03)} button{margin-right:6px}</style>
+</head>
+<body>
+  <header class="site-header"><div class="brand"><div class="logo">BeatForge — Admin</div><nav class="nav"><a href="index.html">Home</a></nav></div></header>
+
+  <main class="admin-wrap">
+    <h1>Admin Panel</h1>
+    <p>Admin account seeded for <strong>tjdm20099@gmail.com</strong> with password <strong>admin1234</strong>. Change or delete this account in production. This demo stores data in-browser only.</p>
+
+    <section>
+      <h2>Admin sign-in</h2>
+      <form id="admin-login">
+        <label>Email<br><input name="email" value="tjdm20099@gmail.com" required></label>
+        <label>Password<br><input name="password" type="password" value="admin1234" required></label>
+        <button type="submit">Sign in as Admin</button>
+      </form>
+      <div id="admin-login-status"></div>
+    </section>
+
+    <section>
+      <h2>Actions</h2>
+      <button id="btn-list-users">List users</button>
+      <button id="btn-list-posts">List posts</button>
+      <button id="btn-list-convos">List convos</button>
+      <button id="btn-export">Export all data (JSON)</button>
+    </section>
+
+    <section>
+      <h2>Users</h2>
+      <div id="users-area"></div>
+    </section>
+
+    <section>
+      <h2>Posts</h2>
+      <div id="posts-area"></div>
+    </section>
+
+    <section>
+      <h2>Conversations</h2>
+      <div id="convos-area"></div>
+    </section>
+
+  </main>
+
+  <script src="js/site.js"></script>
+  <script>
+    function el(id){return document.getElementById(id)}
+    const login = el('admin-login');
+    const status = el('admin-login-status');
+    login.addEventListener('submit', function(e){
+      e.preventDefault();
+      const email = login.email.value; const pass = login.password.value;
+      const r = window.adminAuthenticate(email, pass);
+      status.textContent = r.ok ? ('Signed in as '+r.user.display) : ('Error: '+r.msg);
+    });
+
+    el('btn-list-users').addEventListener('click', function(){ renderUsers(window.adminListUsers()); });
+    el('btn-list-posts').addEventListener('click', function(){ renderPosts(window.adminListPosts()); });
+    el('btn-list-convos').addEventListener('click', function(){ renderConvos(window.adminListConvos()); });
+    el('btn-export').addEventListener('click', function(){ window.adminExportAll(); });
+
+    function renderUsers(users){ const area = el('users-area'); if(!users.length){ area.textContent='No users'; return }
+      const rows = users.map(u=>`<tr data-id="${u.id}"><td>${u.display}</td><td>${u.email}</td><td>${u.role}</td><td>${new Date(u.created).toLocaleString()}</td><td><button onclick="adminDeleteUser_click('${u.id}')">Delete</button><button onclick="adminImpersonate_click('${u.id}')">Impersonate</button></td></tr>`).join(''); area.innerHTML = `<table><thead><tr><th>Display</th><th>Email</th><th>Role</th><th>Created</th><th>Actions</th></tr></thead><tbody>${rows}</tbody></table>` }
+    function renderPosts(posts){ const area = el('posts-area'); if(!posts.length){ area.textContent='No posts'; return } const rows = posts.map(p=>`<article data-id="${p.id}"><h4>${p.title}</h4><p>${p.body}</p><small>by ${p.author} • ${new Date(p.created).toLocaleString()}</small><br><button onclick="adminDeletePost_click('${p.id}')">Delete</button></article>`).join(''); area.innerHTML = rows }
+    function renderConvos(convos){ const area = el('convos-area'); if(!convos.length){ area.textContent='No convos'; return } area.innerHTML = convos.map(c=>`<div data-id="${c.id}"><strong>${c.id}</strong> participants: ${c.participants.join(', ')} <button onclick="adminDeleteConvo_click('${c.id}')">Delete</button></div>`).join('') }
+
+    window.adminDeleteUser_click = function(id){ if(!confirm('Delete user?')) return; const r = window.adminDeleteUser(id); alert(r.ok? 'Deleted':'Failed: '+(r.msg||'unknown')); el('btn-list-users').click(); }
+    window.adminDeletePost_click = function(id){ if(!confirm('Delete post?')) return; window.adminDeletePost(id); el('btn-list-posts').click(); }
+    window.adminDeleteConvo_click = function(id){ if(!confirm('Delete convo?')) return; window.adminDeleteConvo(id); el('btn-list-convos').click(); }
+    window.adminImpersonate_click = function(id){ if(!confirm('Impersonate this user? You will be signed in as them.')) return; window.adminImpersonate(id); alert('Now signed in as user'); }
+  </script>
+</body>
+</html>
